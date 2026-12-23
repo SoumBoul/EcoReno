@@ -86,10 +86,4 @@ Les pages web utilisent des noms explicites, par exemple :
 
 La base de données locale, les secrets, les fichiers de compilation et les réglages personnels de Visual Studio ne doivent pas être ajoutés au dépôt.
 
-## Reprendre une installation existante après cette refactorisation
 
-- Ne supprimez pas le dossier original. Ce ZIP contient uniquement le code source, pas la base SQLite.
-- Fermez Visual Studio, l'application et DB Browser avant de sauvegarder les données.
-- Pour conserver les données existantes, utilisez une copie de sauvegarde cohérente de la base (si un fichier `-wal` est présent, ne copiez pas le fichier `.db` seul). Placez la sauvegarde dans le nouveau dossier, sous le nom `ecoreno.db`.
-- Les entités, les migrations et l'identifiant User Secrets ont été conservés. Une base déjà à jour ne nécessite aucune nouvelle migration.
-- Avant la soutenance, exécutez `dotnet build EcoReno.slnx` puis `dotnet test EcoReno.slnx`. Testez aussi la création, la consultation et la modification des clients dans le navigateur.
