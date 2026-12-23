@@ -52,11 +52,15 @@ Avant de coder, interroge l'étudiant :
 
 ## Architecture du projet
 
-- `Models/` : `Demande` et l'enum `DemandeStatus`
+- `Models/` : entités métier et énumérations
+- `Dtos/` : contrats de données
+- `Interfaces/` et `Services/` : contrats et logique métier
 - `Data/AppDbContext.cs` : configuration EF Core (SQLite) et données de seed
-- `Controllers/DemandesController.cs` : endpoints REST (GET/POST/PUT)
+- `Controllers/Api/` : endpoints REST
+- `Controllers/Web/` : actions MVC
 - `Migrations/` : migrations EF Core (schéma + seed)
-- `wwwroot/index.html` : interface web simple consommant l'API
+- `Views/` : vues Razor
+- `wwwroot/` : fichiers statiques
 - `EcoReno.Tests/` : tests d'intégration (`xUnit` + `WebApplicationFactory`)
 
 ## Stack technique

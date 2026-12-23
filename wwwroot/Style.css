@@ -1,14 +1,11 @@
-﻿
-
 /*
-Les styles sont regroupés dans ce fichier pour faciliter
-leur maintenance et les partager entre plusieurs pages.
+EcoReno - Feuille de styles commune
+Design responsive et accessible
 */
- 
 
-body {
-    
+/* Couleurs principales */
 
+:root {
     color-scheme: light;
     --bg: #f4f8f5;
     --panel: #ffffff;
@@ -30,8 +27,10 @@ body {
     color: var(--text);
 }
 
+/* Structure générale */
+
 .page {
-    max-width: 1100px;
+    max-width: 1300px;
     margin: 0 auto;
     padding: 24px;
 }
@@ -41,15 +40,20 @@ header {
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 24px;
-    box-shadow: 0 8px 24px rgba(22,49,38,0.06);
+    box-shadow: 0 8px 24px rgba(22, 49, 38, 0.06);
 }
 
 h1 {
     margin: 0 0 8px;
 }
 
+h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
 p {
-    margin: 0;
+    margin: 8px 0;
     color: var(--muted);
 }
 
@@ -64,12 +68,18 @@ p {
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 20px;
+    padding: 28px;
+    margin-top: 24px;
+    overflow-x: auto;
 }
+
+/* Formulaires */
 
 form {
     display: grid;
-    gap: 12px;
+    gap: 16px;
+    margin-top: 20px;
+    margin-bottom: 24px;
 }
 
 label {
@@ -79,9 +89,13 @@ label {
 input, select, textarea, button {
     width: 100%;
     font: inherit;
-    padding: 10px 12px;
+    padding: 12px 14px;
     border-radius: 10px;
     border: 1px solid var(--border);
+}
+
+textarea {
+    resize: vertical;
 }
 
 button {
@@ -89,44 +103,115 @@ button {
     color: white;
     border: none;
     cursor: pointer;
+    font-weight: 600;
 }
 
     button:hover {
         background: var(--accent-dark);
     }
 
-.demande-list {
-    display: grid;
-    gap: 12px;
+/* Liens et boutons */
+
+a {
+    color: var(--accent-dark);
 }
 
-.demande-item {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    background: #fbfdfb;
+.card > a {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 12px 18px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
 }
+
+    .card > a:hover {
+        background: var(--accent-dark);
+    }
+
+/* US1 : Page de connexion */
+
+.login-card {
+    max-width: 550px;
+    margin: 32px auto;
+}
+
+/* US3 : Tableau des demandes */
+
+table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    margin-top: 24px;
+    font-size: 0.95rem;
+}
+
+th {
+    background: var(--accent);
+    color: white;
+    font-weight: 600;
+    text-align: left;
+}
+
+th, td {
+    padding: 18px 16px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+    td:first-child {
+        max-width: 220px;
+        overflow-wrap: anywhere;
+    }
+
+tbody tr:nth-child(even) {
+    background: #f4f8f5;
+}
+
+tbody tr:hover {
+    background: #e8f3ec;
+}
+
+/* Messages de validation */
 
 .muted {
     color: var(--muted);
     font-size: 0.95rem;
 }
 
-.form-error {
+.form-error,
+.validation-summary-errors,
+.field-validation-error {
     color: #b3261e;
-    font-size: 0.95rem;
     font-weight: 600;
-    margin: 0;
 }
 
 .form-success {
     color: var(--accent-dark);
-    font-size: 0.95rem;
     font-weight: 600;
-    margin: 0;
 }
 
-@media(max-width: 760px) {
+.validation-summary-valid {
+    display: none;
+}
+
+/* Accessibilité : navigation au clavier */
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Responsive : tablettes et mobiles */
+
+@media (max-width: 760px) {
+
     .grid {
         grid-template-columns: 1fr;
     }
@@ -135,6 +220,23 @@ button {
         padding: 16px;
     }
 
-                                                    
+    .card {
+        padding: 18px;
+    }
+
+    th, td {
+        padding: 12px;
+    }
 }
 
+@media (max-width: 480px) {
+
+    .login-card {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    header {
+        padding: 16px;
+    }
+}

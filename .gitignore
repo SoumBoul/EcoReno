@@ -1,13 +1,22 @@
+# Fichiers générés par Visual Studio
 bin/
 obj/
 .vs/
+.vscode/
+*.user
+*.suo
 
-# Base SQLite + fichiers WAL/SHM (les pages du WAL contiennent de vraies données)
+# Base de données SQLite
 *.db
 *.db-shm
 *.db-wal
+*.db-journal
 
-# Stockages de secrets locaux — ne jamais les commiter
+# Secrets locaux
 appsettings.*.local.json
 secrets.json
 .env
+.env.*
+
+# Ancienne sauvegarde
+wwwroot.zip

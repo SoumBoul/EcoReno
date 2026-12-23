@@ -1,0 +1,32 @@
+@model EcoReno.Dtos.ClientDto
+
+@{ Layout = null; }
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoReno - Consulter un client</title>
+    <link rel="stylesheet" href="/Style.css" />
+</head>
+<body>
+
+<main class="page">
+    <section class="card">
+
+        <h1>Informations du client</h1>
+
+        <p>Nom : @Model.Nom</p>
+        <p>Email : @Model.Email</p>
+        <p>Téléphone : @(Model.Telephone ?? "Non renseigné")</p>
+        <p>Adresse : @Model.AdresseLogement</p>
+
+        <a href="/Clients/UpdateClient/@Model.Id">Modifier</a>
+
+        <a href="/Clients/AfficherListeClients">Retour</a>
+
+    </section>
+</main>
+</body>
+</html>

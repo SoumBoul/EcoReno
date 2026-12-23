@@ -1,0 +1,117 @@
+@using EcoReno.Models
+@using EcoReno.Dtos
+@using System.Security.Claims
+
+@model IEnumerable<DemandeDto>
+
+@{
+    Layout = null;
+    bool admin = User.IsInRole("ADMIN");
+    var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    var filtreStatut = Context.Request.Query["statut"].ToString();
+    var filtreType = Context.Request.Query["type"].ToString();
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoReno</title>
+    <link rel="stylesheet" href="/Style.css" />
+</head>
+
+<body>
+    <main class="page">
+
+        <header>
+            <h1>EcoReno</h1>
+            <p>Bienvenue @User.Identity?.Name</p>
+
+            <form method="post" action="/Compte/Logout">
+                @Html.AntiForgeryToken()
+                <button type="submit">Se déconnecter</button>
+            </form>
+        </header>
+
+        <section class="card">
+
+            <h2>Liste des demandes</h2>
+
+            <a href="/Demandes/CreerDemande">Nouvelle demande</a>
+            <a href="/Clients/AfficherListeClients">Gestion des clients</a>
+
+            <form method="get" action="/Demandes/AfficherListeDemandes">
+
+                <label for="statut">Statut</label>
+                <select id="statut" name="statut">
+                    <option value="">Tous les statuts</option>
+
+                    @foreach (var statut in Enum.GetValues<DemandeStatus>())
+                    {
+                        <option value="@statut" selected="@(filtreStatut == statut.ToString())">@statut</option>
+                    }
+                </select>
+
+                <label for="type">Type de rénovation</label>
+                <select id="type" name="type">
+                    <option value="">Tous les types</option>
+
+                    @foreach (var type in Enum.GetValues<TypeRenovation>())
+                    {
+                        <option value="@type" selected="@(filtreType == type.ToString())">@type</option>
+                    }
+                </select>
+
+                <button type="submit">Filtrer</button>
+                <a href="/Demandes/AfficherListeDemandes">Réinitialiser</a>
+
+            </form>
+
+            <table aria-label="Liste des demandes">
+                <thead>
+                    <tr>
+                        <th scope="col">Référence</th>
+                        <th scope="col">Client</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Statut</th>
+                        <th scope="col">Montant</th>
+                        <th scope="col">Employé</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr><td colspan="7">Aucune demande trouvée.</td></tr>
+                    }
+                    @foreach (var demande in Model)
+                    {
+                        <tr>
+                            <td>@demande.Reference</td>
+                            <td>@demande.ClientNom</td>
+                            <td>@demande.TypeRenovation</td>
+                            <td>@demande.Status</td>
+                            <td>@demande.MontantEstime</td>
+                            <td>@demande.EmployeNom</td>
+
+                            <td>
+                                <a href="/Demandes/AfficherDetailsDemande/@demande.Id">Consulter</a>
+
+                                @if (admin || userId == demande.EmployeId.ToString())
+                                {
+                                    <a href="/Demandes/ModifierDemande/@demande.Id">Modifier</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </section>
+    </main>
+</body>
+
+</html>
