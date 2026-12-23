@@ -1,0 +1,81 @@
+@using EcoReno.Dtos
+@model ClientDto
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>EcoReno - Nouveau client</title>
+    <link rel="stylesheet" href="/Style.css?v=2" />
+</head>
+
+<body>
+
+    <main class="page">
+
+        <header>
+            <h1>EcoReno</h1>
+            <p>Gestion des clients</p>
+        </header>
+
+        <section class="card">
+
+            <h2>Ajouter un nouveau client</h2>
+
+            <form method="post" action="/Clients/CreerClient">
+
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary()
+
+                <label for="nom">Nom complet</label>
+
+                @Html.TextBoxFor(m => m.Nom, new { id = "nom", required = "required" })
+
+                <label for="email">Email</label>
+
+                @Html.TextBoxFor(m => m.Email,
+                    new
+                    {
+                        id = "email",
+                        type = "email",
+                        required = "required"
+                    })
+
+                <label for="telephone">Téléphone (facultatif)</label>
+
+                @Html.TextBoxFor(m => m.Telephone,
+                    new { id = "telephone", type = "tel" })
+
+                <label for="adresse">Adresse du logement</label>
+
+                @Html.TextAreaFor(m => m.AdresseLogement,
+                    new
+                    {
+                        id = "adresse",
+                        rows = 3,
+                        required = "required"
+                    })
+
+                <button type="submit">
+                    Enregistrer le client
+                </button>
+
+                <a href="/Clients/AfficherListeClients">Annuler</a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

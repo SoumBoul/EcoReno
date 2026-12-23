@@ -1,0 +1,143 @@
+﻿@using EcoReno.Models
+@using EcoReno.Dtos
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model DemandeDto
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>EcoReno - Modification</title>
+
+    <link rel="stylesheet" href="/Style.css?v=2" />
+</head>
+
+<body>
+
+    <main class="page">
+
+        <header>
+            <h1>EcoReno</h1>
+            <p>Modification d'une demande de rénovation</p>
+        </header>
+
+        <section class="card">
+
+            <h2>Modifier la demande</h2>
+
+            <p>
+                <strong>Référence :</strong> @Model.Reference
+            </p>
+
+            <p>
+                <strong>Client :</strong> @Model.ClientNom
+            </p>
+
+            <p>
+                <strong>Employé actuel :</strong> @Model.EmployeNom
+            </p>
+
+            <!-- US5 : Modification d'une demande -->
+
+            <form method="post"
+                  action="/Demandes/ModifierDemande/@Model.Id">
+
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary()
+
+                <label for="description">
+                    Description
+                </label>
+
+                @Html.TextArea(
+                    "Description",
+                    Model.Description,
+                    new
+                    {
+                        id = "description",
+                        rows = 5,
+                        required = "required"
+                    })
+
+                <label for="typeRenovation">
+                    Type de rénovation
+                </label>
+
+                @Html.DropDownList(
+                    "TypeRenovation",
+                    new SelectList(
+                        Enum.GetValues<TypeRenovation>(),
+                        Model.TypeRenovation),
+                    new { id = "typeRenovation" })
+
+                <!-- RG2 : Montant estimé -->
+
+                <label for="montantEstime">
+                    Montant estimé (€)
+                </label>
+
+                @Html.TextBox(
+                    "MontantEstime",
+                    Model.MontantEstime,
+                    new
+                    {
+                        id = "montantEstime",
+                        inputmode = "decimal"
+                    })
+
+                <!-- RG3 : Gestion des statuts -->
+
+                <label for="status">
+                    Statut
+                </label>
+
+                @Html.DropDownList(
+                    "Status",
+                    new SelectList(
+                        Enum.GetValues<DemandeStatus>(),
+                        Model.Status),
+                    new { id = "status" })
+
+                <!-- US6 et RG4 : Réaffectation
+                     réservée à l'administrateur -->
+                @if (User.IsInRole("ADMIN"))
+                {
+                    <label for="employeId">
+                        Réaffecter la demande à
+                    </label>
+
+                    @Html.DropDownList(
+                        "EmployeId",
+                        new SelectList(
+                            (IEnumerable<UtilisateurDto>)ViewBag.Employes,
+                            "Id",
+                            "Nom"),
+                        "Conserver le responsable actuel",
+                        new { id = "employeId" })
+                }
+
+                <button type="submit">
+                    Enregistrer les modifications
+                </button>
+
+                <a href="/Demandes/AfficherDetailsDemande/@Model.Id">
+                    Annuler
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

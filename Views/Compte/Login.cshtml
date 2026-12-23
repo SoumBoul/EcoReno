@@ -1,0 +1,53 @@
+﻿
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoReno - Connexion</title>
+    <link rel="stylesheet" href="/Style.css" />
+</head>
+
+<body>
+    <main class="page">
+
+        <header>
+            <h1>EcoReno</h1>
+            <p>Gestion des demandes de rénovation énergétique.</p>
+        </header>
+
+        <section class="card login-card">
+
+            <h2>Connexion</h2>
+
+            <!-- US1 : Authentification -->
+            <form method="post" action="/Compte/Login">
+
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary()
+
+                <label for="email">Email</label>
+                <input id="email"
+                       name="Email"
+                       type="email"
+                       autocomplete="username"
+                       required />
+
+                <label for="motDePasse">Mot de passe</label>
+                <input id="motDePasse"
+                       name="MotDePasse"
+                       type="password"
+                       autocomplete="current-password"
+                       required />
+
+                <button type="submit">
+                    Se connecter
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+</body>
+</html>

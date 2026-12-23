@@ -1,0 +1,69 @@
+﻿@model EcoReno.Dtos.DemandeDto
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>EcoReno - Détail de la demande</title>
+
+    <link rel="stylesheet" href="/Style.css?v=2" />
+</head>
+
+<body>
+    <main class="page">
+
+        <header>
+            <h1>EcoReno</h1>
+            <p>Consultation d'une demande de rénovation</p>
+        </header>
+
+        <!-- US4 : Détail d'une demande -->
+        <section class="card">
+
+            <h2>Détail de la demande</h2>
+
+            <p><strong>Référence :</strong> @Model.Reference</p>
+
+            <p><strong>Client :</strong> @Model.ClientNom</p>
+
+            <p><strong>Employé :</strong> @Model.EmployeNom</p>
+
+            <p><strong>Type de rénovation :</strong> @Model.TypeRenovation</p>
+
+            <p><strong>Statut :</strong> @Model.Status</p>
+
+            <p><strong>Description :</strong> @Model.Description</p>
+
+            <p>
+                <strong>Montant estimé :</strong>
+                @(Model.MontantEstime.HasValue
+                    ? Model.MontantEstime.Value.ToString("N2") + " €"
+                    : "Non renseigné")
+            </p>
+
+            <p>
+                <strong>Date de création :</strong>
+                @Model.DateCreation.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+            </p>
+
+            <p>
+                <strong>Dernière modification :</strong>
+                @Model.DateMaj.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+            </p>
+
+            <a href="/Demandes/AfficherListeDemandes">
+                Retour à la liste
+            </a>
+
+        </section>
+
+    </main>
+</body>
+</html>

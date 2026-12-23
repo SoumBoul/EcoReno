@@ -1,0 +1,99 @@
+@using EcoReno.Models
+@using EcoReno.Dtos
+@model DemandeDto
+
+@{
+    Layout = null;
+    var clients = (IEnumerable<ClientDto>)ViewBag.Clients;
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>EcoReno - Nouvelle demande</title>
+
+    <link rel="stylesheet" href="/Style.css" />
+</head>
+
+<body>
+    <main class="page">
+
+        <header>
+            <h1>EcoReno</h1>
+            <p>Création d'une demande de rénovation</p>
+        </header>
+
+        <section class="card">
+
+            <h2>Nouvelle demande</h2>
+
+            <!-- US2 : Création d'une demande -->
+            <form method="post" action="/Demandes/CreerDemande">
+
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary()
+
+                <!-- RG1 : Client obligatoire -->
+                <label for="clientId">Client</label>
+
+                <select id="clientId" name="ClientId" required>
+
+                    <option value="">Sélectionner un client</option>
+
+                    @foreach (var client in clients)
+                    {
+                        <option value="@client.Id"
+                                selected="@(Model.ClientId == client.Id)">
+                            @client.Nom
+                        </option>
+                    }
+
+                </select>
+
+                <label for="typeRenovation">
+                    Type de rénovation
+                </label>
+
+                <select id="typeRenovation"
+                        name="TypeRenovation" required>
+
+                    <option value="">Sélectionner un type</option>
+
+                    @foreach (var type in Enum.GetValues<TypeRenovation>())
+                    {
+                        <option value="@type"
+                                selected="@(Model.TypeRenovation == type)">
+                            @type
+                        </option>
+                    }
+
+                </select>
+
+                <label for="description">Description</label>
+
+                <textarea id="description"
+                          name="Description"
+                          rows="5"
+                          required>@Model.Description</textarea>
+
+                <p>Statut initial : Reçue</p>
+
+                <button type="submit">
+                    Créer la demande
+                </button>
+
+                <a href="/Demandes/AfficherListeDemandes">
+                    Retour à la liste
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+</body>
+</html>
