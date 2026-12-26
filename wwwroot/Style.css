@@ -14,6 +14,7 @@ Design responsive et accessible
     --accent: #2f7d5b;
     --accent-dark: #215c43;
     --border: #dbe8e0;
+    --input-border: #738b7e;
 }
 
 * {
@@ -91,7 +92,7 @@ input, select, textarea, button {
     font: inherit;
     padding: 12px 14px;
     border-radius: 10px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--input-border);
 }
 
 textarea {
@@ -198,7 +199,6 @@ tbody tr:hover {
 }
 
 /* Accessibilité : navigation au clavier */
-
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -209,7 +209,6 @@ a:focus-visible {
 }
 
 /* Responsive : tablettes et mobiles */
-
 @media (max-width: 760px) {
 
     .grid {
@@ -228,7 +227,6 @@ a:focus-visible {
         padding: 12px;
     }
 }
-
 @media (max-width: 480px) {
 
     .login-card {
