@@ -50,28 +50,85 @@ afin de centraliser les règles métier.
 - `LoginDto` : informations de connexion.
 - `TokenDTO` : token JWT retourné après authentification.
 
+
 ## Installation et lancement
 
-Prérequis : .NET SDK 10 et les outils Entity Framework Core.
+### 1. Prérequis
 
-Configurer les User Secrets suivants :
+- .NET SDK 10
+- Git
+- PowerShell
 
-- `Jwt:Key` : clé JWT aléatoire.
-- `TestUsers:AdminPassword` : mot de passe administrateur.
-- `TestUsers:EmployePassword` : mot de passe du premier employé.
-- `TestUsers:EmployePassword2` : mot de passe du deuxième employé.
-
-Depuis le dossier contenant `EcoReno.csproj` :
+### 2. Récupération du projet
 
 ```powershell
-dotnet restore
-dotnet ef database update -- --environment Development
+git clone https://github.com/SoumBoul/EcoReno.git
+cd EcoReno
+```
+
+### 3. Configuration des User Secrets
+
+Pour une première installation, générer une clé JWT aléatoire :
+
+```powershell
+$octets = New-Object byte[] 32
+$generateur = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$generateur.GetBytes($octets)
+$cle = [Convert]::ToBase64String($octets)
+$generateur.Dispose()
+
+dotnet user-secrets set "Jwt:Key" $cle --project EcoReno.csproj
+```
+
+Définir les mots de passe locaux de démonstration en remplaçant
+les valeurs entre guillemets par des mots de passe de son choix :
+
+```powershell
+dotnet user-secrets set "TestUsers:AdminPassword" "MotDePasseAdmin" --project EcoReno.csproj
+dotnet user-secrets set "TestUsers:EmployePassword" "MotDePasseEmploye1" --project EcoReno.csproj
+dotnet user-secrets set "TestUsers:EmployePassword2" "MotDePasseEmploye2" --project EcoReno.csproj
+```
+
+Les secrets ne doivent jamais être publiés sur GitHub.
+
+### 4. Initialisation du projet
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\initialiser.ps1
+```
+
+Le script restaure les outils et les dépendances, applique
+les migrations et initialise les données de démonstration.
+
+### 5. Lancement de l'application
+
+```powershell
+dotnet dev-certs https --trust
 dotnet run --launch-profile https
 ```
 
-Application : https://localhost:7110/Compte/Login
+- Application : https://localhost:7110/Compte/Login
+- Swagger : https://localhost:7110/swagger
 
-Swagger : https://localhost:7110/swagger
+### 6. Comptes de démonstration
+
+| Compte | Identifiant |
+|---|---|
+| Administrateur | admin@gmail.com |
+| Employé 1 | employe@gmail.com |
+| Employé 2 | employe2@gmail.com |
+
+Utiliser les mots de passe définis à l'étape 3.
+
+L'initialisation ne réinitialise pas les mots de passe des
+utilisateurs déjà présents dans une base existante.
+
+## Documentation technique
+
+- [Documentation API](Documentation/API.md)
+- [Documentation front-end](Documentation/Frontend.md)
+- [Audits Lighthouse](Documentation/Audits/README.md)
+
 
 ## Tests
 
