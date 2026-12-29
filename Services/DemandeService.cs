@@ -100,8 +100,7 @@ public class DemandeService : IDemandeService
             throw new ArgumentException("La description ne doit pas dépasser 1000 caractères");
         }
 
-        if (!dto.TypeRenovation.HasValue ||
-            !Enum.IsDefined(dto.TypeRenovation.Value))
+        if (!dto.TypeRenovation.HasValue ||!Enum.IsDefined(dto.TypeRenovation.Value))
         {
             throw new ArgumentException("Type de rénovation invalide");
         }
@@ -140,8 +139,7 @@ public class DemandeService : IDemandeService
         // RG4 : Un employé modifie uniquement ses demandes
         if (!isAdmin && demande.EmployeId != employeId)
         {
-            throw new UnauthorizedAccessException(
-                "Vous ne pouvez pas modifier cette demande");
+            throw new UnauthorizedAccessException( "Vous ne pouvez pas modifier cette demande");
         }
 
         // Vérifier la description
@@ -159,8 +157,7 @@ public class DemandeService : IDemandeService
         }
 
         // RG3 : Vérifier la transition du statut
-        if (dto.Status.HasValue &&
-            dto.Status.Value != demande.Status)
+        if (dto.Status.HasValue && dto.Status.Value != demande.Status)
         {
             if (!IsValidTransition(
                 demande.Status, dto.Status.Value))
@@ -209,8 +206,7 @@ public class DemandeService : IDemandeService
             }
         }
 
-        // Modifier seulement les champs autorisés.
-        // L'identifiant, la référence, le client et la date de création restent inchangés.
+       
         if (dto.Description != null)
         {
             demande.Description = dto.Description;
@@ -238,9 +234,7 @@ public class DemandeService : IDemandeService
     }
 
     // RG3 : Vérifier les transitions autorisées
-    private static bool IsValidTransition(
-        DemandeStatus currentStatus,
-        DemandeStatus newStatus)
+    private static bool IsValidTransition(DemandeStatus currentStatus,DemandeStatus newStatus)
     {
         return currentStatus switch
         {
